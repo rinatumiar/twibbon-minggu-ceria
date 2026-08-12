@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Twibbon Minggu Ceria SKM HKBP Cimanggis</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f7f7;
+      color: #222;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 30px 16px 50px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+    }
+
+    .header p {
+      margin: 0;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="file"],
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+    }
+
+    textarea {
+      min-height: 280px;
+      resize: vertical;
+      line-height: 1.55;
+      background: #fff;
+    }
+
+    .hint {
+      margin-top: 7px;
+      color: #777;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .preview-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      background: #f1f1f1;
+      border-radius: 16px;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 450px;
+      aspect-ratio: 4 / 5;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    canvas.dragging {
+      cursor: grabbing;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 15px 12px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .download {
+      background: #2e7d32;
+      color: white;
+    }
+
+    .copy {
+      background: #1976d2;
+      color: white;
+    }
+
+    .share {
+      grid-column: 1 / -1;
+      background: #333;
+      color: white;
+    }
+
+    .reset {
+      grid-column: 1 / -1;
+      background: #eee;
+      color: #333;
+    }
+
+    .instructions {
+      grid-column: 1 / -1;
+      padding: 12px;
+      background: #f5f5f5;
+      border-radius: 10px;
+      color: #666;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .preview-info {
+      margin-top: 13px;
+      text-align: center;
+      color: #777;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      color: #777;
+      font-size: 13px;
+    }
+
+    @media (max-width: 850px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header h1 {
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .buttons {
+        grid-template-columns: 1fr;
+      }
+
+      .share,
+      .reset,
+      .instructions {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+
+    <h1>Twibbon Minggu Ceria</h1>
+
+    <p>
+      SKM HKBP Cimanggis<br>
+      <strong>The Fruit of The Spirit</strong><br>
+      Minggu, 23 Agustus 2026
+    </p>
+
+  </div>
+
+
+  <div class="grid">
+
+    <!-- =========================
+         PANEL KIRI
+    ========================== -->
+
+    <div class="card">
+
+      <!-- NAMA -->
+      <div class="form-group">
+
+        <label for="namaAnak">
+          Nama Anak
+        </label>
+
+        <input
+          type="text"
+          id="namaAnak"
+          placeholder="Contoh: Samuel"
+          autocomplete="off"
+        >
+
+      </div>
+
+
+      <!-- FOTO -->
+      <div class="form-group">
+
+        <label for="fotoInput">
+          Pilih Foto
+        </label>
+
+        <input
+          type="file"
+          id="fotoInput"
+          accept="image/*"
+        >
+
+        <div class="hint">
+          Pilih foto anak dari HP atau komputer.
+        </div>
+
+      </div>
+
+
+      <!-- ZOOM -->
+      <div class="form-group">
+
+        <label for="zoomRange">
+          Zoom Foto
+        </label>
+
+        <input
+          type="range"
+          id="zoomRange"
+          min="0.5"
+          max="3"
+          step="0.01"
+          value="1"
+        >
+
+        <div class="hint">
+          Foto juga bisa digeser langsung pada preview.
+        </div>
+
+      </div>
+
+
+      <!-- CAPTION -->
+      <div class="form-group">
+
+        <label for="captionBox">
+          Caption
+        </label>
+
+        <textarea
+          id="captionBox"
+          readonly
+        ></textarea>
+
+        <div class="hint">
+          Nama pada caption otomatis mengikuti nama anak.
+        </div>
+
+      </div>
+
+
+      <!-- TOMBOL -->
+      <div class="buttons">
+
+        <button
+          type="button"
+          class="download"
+          id="downloadBtn"
+        >
+          📥 Download Twibbon
+        </button>
+
+
+        <button
+          type="button"
+          class="copy"
+          id="copyBtn"
+        >
+          📋 Copy Caption
+        </button>
+
+
+        <button
+          type="button"
+          class="share"
+          id="shareBtn"
+        >
+          📲 Bagikan Twibbon
+        </button>
+
+
+        <div class="instructions">
+
+          <strong>Cara membagikan:</strong><br>
+
+          1. Klik <strong>Copy Caption</strong><br>
+          2. Klik <strong>Bagikan Twibbon</strong><br>
+          3. Pilih WhatsApp / Instagram<br>
+          4. Paste caption pada kolom caption foto<br>
+          5. Kirim
+
+        </div>
+
+
+        <button
+          type="button"
+          class="reset"
+          id="resetBtn"
+        >
+          🔄 Reset Foto
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         PANEL PREVIEW
+    ========================== -->
+
+    <div class="card">
+
+      <div class="preview-wrap">
+
+        <canvas
+          id="canvas"
+          width="1080"
+          height="1350"
+        ></canvas>
+
+      </div>
+
+      <div class="preview-info">
+
+        Geser foto menggunakan mouse atau jari sampai posisinya pas.
+        Gunakan Zoom untuk memperbesar atau memperkecil foto.
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="footer">
+
+    Minggu Ceria SKM HKBP Cimanggis •
+    The Fruit of The Spirit
+
+  </div>
+
+</div>
+
+
+<script>
+"use strict";
+
+
+/* =====================================================
+   ELEMENT
+===================================================== */
+
+const canvas =
+  document.getElementById("canvas");
+
+const ctx =
+  canvas.getContext("2d");
+
+const namaAnak =
+  document.getElementById("namaAnak");
+
+const fotoInput =
+  document.getElementById("fotoInput");
+
+const zoomRange =
+  document.getElementById("zoomRange");
+
+const captionBox =
+  document.getElementById("captionBox");
+
+const downloadBtn =
+  document.getElementById("downloadBtn");
+
+const copyBtn =
+  document.getElementById("copyBtn");
+
+const shareBtn =
+  document.getElementById("shareBtn");
+
+const resetBtn =
+  document.getElementById("resetBtn");
+
+
+/* =====================================================
+   FRAME TWIBBON
+===================================================== */
+
+const frameImg =
+  new Image();
+
+frameImg.src =
+  "twibbon-frame.png";
+
+
+frameImg.onload =
+  function () {
+
+    renderCanvas();
+
+  };
+
+
+frameImg.onerror =
+  function () {
+
+    alert(
+      "twibbon-frame.png tidak ditemukan.\n\n" +
+      "Pastikan file tersebut berada di folder yang sama dengan index.html."
+    );
+
+  };
+
+
+/* =====================================================
+   DATA FOTO
+===================================================== */
+
+let userImg =
+  null;
+
+let zoom =
+  1;
+
+let offsetX =
+  0;
+
+let offsetY =
+  0;
+
+let dragging =
+  false;
+
+let lastX =
+  0;
+
+let lastY =
+  0;
+
+
+/*
+  Mencegah klik Bagikan Twibbon dua kali.
+  Tidak mengubah tombol menjadi loading.
+*/
+
+let shareSedangAktif =
+  false;
+
+
+/* =====================================================
+   CAPTION
+===================================================== */
+
+function buatCaption() {
+
+  const nama =
+    namaAnak.value.trim() || "[Nama]";
+
+
+  return (
+    "\u{1F44B} Halo teman-teman! Aku " +
+    nama +
+    " \u{1F347}\u{1F353}\n" +
+
+    "Aku siap ikut Minggu Ceria SKM HKBP Cimanggis " +
+    "\u2014 The Fruit of The Spirit! \u{2728}\n" +
+
+    "Semoga lewat acara ini kita bisa semakin bertumbuh, " +
+    "saling mengasihi, dan membawa sukacita di mana pun kita berada. " +
+    "\u{2764}\u{FE0F}\u{1F49A}\n" +
+
+    "\u{1F1EE}\u{1F1E9} Spesial Kemerdekaan RI ke-81\n" +
+
+    "\u{1F4C5} Minggu, 23 Agustus 2026\n" +
+
+    "\u{1F4CD} HKBP Cimanggis\n" +
+
+    "Terima kasih kepada sponsor kami, Pang Waffle " +
+    "\u{1F9C7}\u{1F49B}\n" +
+
+    "IG: @pang_idn\n" +
+
+    "TikTok: @pangwaffle.id\n" +
+
+    "See you, teman-teman! " +
+    "\u{1F64C}\u{1F973}\n" +
+
+    "#MingguCeriaSKM #TheFruitOfTheSpirit " +
+    "#SKMHKBPcimanggis #PangWaffle"
+  );
+
+}
+
+
+function updateCaption() {
+
+  captionBox.value =
+    buatCaption();
+
+}
+
+
+namaAnak.addEventListener(
+  "input",
+  updateCaption
+);
+
+
+/* =====================================================
+   RENDER CANVAS
+===================================================== */
+
+function renderCanvas() {
+
+  ctx.clearRect(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+
+  /*
+    BACKGROUND
+  */
+
+  ctx.fillStyle =
+    "#ffffff";
+
+  ctx.fillRect(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+
+  /*
+    FOTO ANAK
+  */
+
+  if (userImg) {
+
+    const imageWidth =
+      userImg.naturalWidth ||
+      userImg.width;
+
+
+    const imageHeight =
+      userImg.naturalHeight ||
+      userImg.height;
+
+
+    const baseScale =
+      Math.max(
+        canvas.width / imageWidth,
+        canvas.height / imageHeight
+      );
+
+
+    const finalScale =
+      baseScale * zoom;
+
+
+    const drawWidth =
+      imageWidth *
+      finalScale;
+
+
+    const drawHeight =
+      imageHeight *
+      finalScale;
+
+
+    const drawX =
+      ((canvas.width - drawWidth) / 2) +
+      offsetX;
+
+
+    const drawY =
+      ((canvas.height - drawHeight) / 2) +
+      offsetY;
+
+
+    ctx.drawImage(
+      userImg,
+      drawX,
+      drawY,
+      drawWidth,
+      drawHeight
+    );
+
+  }
+
+
+  /*
+    FRAME TWIBBON SELALU PALING ATAS
+  */
+
+  if (
+    frameImg.complete &&
+    frameImg.naturalWidth > 0
+  ) {
+
+    ctx.drawImage(
+      frameImg,
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    );
+
+  }
+
+}
+
+
+/* =====================================================
+   UPLOAD FOTO
+===================================================== */
+
+fotoInput.addEventListener(
+  "change",
+  function (event) {
+
+    const file =
+      event.target.files[0];
+
+
+    if (!file) {
+
+      return;
+
+    }
+
+
+    if (
+      !file.type.startsWith("image/")
+    ) {
+
+      alert(
+        "Silakan pilih file gambar."
+      );
+
+      fotoInput.value =
+        "";
+
+      return;
+
+    }
+
+
+    const reader =
+      new FileReader();
+
+
+    reader.onload =
+      function (readerEvent) {
+
+        const image =
+          new Image();
+
+
+        image.onload =
+          function () {
+
+            userImg =
+              image;
+
+
+            zoom =
+              1;
+
+
+            zoomRange.value =
+              "1";
+
+
+            offsetX =
+              0;
+
+
+            offsetY =
+              0;
+
+
+            renderCanvas();
+
+          };
+
+
+        image.onerror =
+          function () {
+
+            alert(
+              "Foto tidak bisa dibuka. Silakan gunakan foto lain."
+            );
+
+          };
+
+
+        image.src =
+          readerEvent.target.result;
+
+      };
+
+
+    reader.readAsDataURL(
+      file
+    );
+
+  }
+);
+
+
+/* =====================================================
+   ZOOM FOTO
+===================================================== */
+
+zoomRange.addEventListener(
+  "input",
+  function () {
+
+    if (!userImg) {
+
+      return;
+
+    }
+
+
+    zoom =
+      parseFloat(
+        zoomRange.value
+      );
+
+
+    renderCanvas();
+
+  }
+);
+
+
+/* =====================================================
+   GESER FOTO
+===================================================== */
+
+canvas.addEventListener(
+  "pointerdown",
+  function (event) {
+
+    if (!userImg) {
+
+      return;
+
+    }
+
+
+    dragging =
+      true;
+
+
+    lastX =
+      event.clientX;
+
+
+    lastY =
+      event.clientY;
+
+
+    canvas.classList.add(
+      "dragging"
+    );
+
+
+    try {
+
+      canvas.setPointerCapture(
+        event.pointerId
+      );
+
+    } catch (error) {
+
+      console.log(error);
+
+    }
+
+  }
+);
+
+
+canvas.addEventListener(
+  "pointermove",
+  function (event) {
+
+    if (
+      !dragging ||
+      !userImg
+    ) {
+
+      return;
+
+    }
+
+
+    const rect =
+      canvas.getBoundingClientRect();
+
+
+    const deltaX =
+      event.clientX -
+      lastX;
+
+
+    const deltaY =
+      event.clientY -
+      lastY;
+
+
+    const ratioX =
+      canvas.width /
+      rect.width;
+
+
+    const ratioY =
+      canvas.height /
+      rect.height;
+
+
+    offsetX +=
+      deltaX * ratioX;
+
+
+    offsetY +=
+      deltaY * ratioY;
+
+
+    lastX =
+      event.clientX;
+
+
+    lastY =
+      event.clientY;
+
+
+    renderCanvas();
+
+  }
+);
+
+
+function stopDragging(event) {
+
+  dragging =
+    false;
+
+
+  canvas.classList.remove(
+    "dragging"
+  );
+
+
+  try {
+
+    if (
+      event &&
+      canvas.hasPointerCapture(
+        event.pointerId
+      )
+    ) {
+
+      canvas.releasePointerCapture(
+        event.pointerId
+      );
+
+    }
+
+  } catch (error) {
+
+    console.log(error);
+
+  }
+
+}
+
+
+canvas.addEventListener(
+  "pointerup",
+  stopDragging
+);
+
+
+canvas.addEventListener(
+  "pointercancel",
+  stopDragging
+);
+
+
+/* =====================================================
+   NAMA FILE
+===================================================== */
+
+function buatNamaFile() {
+
+  const nama =
+    namaAnak.value.trim() ||
+    "Minggu_Ceria";
+
+
+  const namaAman =
+    nama
+      .replace(
+        /[^a-zA-Z0-9_-]+/g,
+        "_"
+      )
+      .replace(
+        /^_+|_+$/g,
+        ""
+      );
+
+
+  return (
+    "Twibbon_" +
+    (namaAman || "Minggu_Ceria") +
+    ".png"
+  );
+
+}
+
+
+/* =====================================================
+   DOWNLOAD TWIBBON
+===================================================== */
+
+downloadBtn.addEventListener(
+  "click",
+  function () {
+
+    if (!userImg) {
+
+      alert(
+        "Silakan pilih foto terlebih dahulu."
+      );
+
+      return;
+
+    }
+
+
+    try {
+
+      const dataURL =
+        canvas.toDataURL(
+          "image/png"
+        );
+
+
+      const link =
+        document.createElement(
+          "a"
+        );
+
+
+      link.href =
+        dataURL;
+
+
+      link.download =
+        buatNamaFile();
+
+
+      document.body.appendChild(
+        link
+      );
+
+
+      link.click();
+
+
+      document.body.removeChild(
+        link
+      );
+
+
+    } catch (error) {
+
+      console.error(error);
+
+
+      alert(
+        "Gagal mendownload twibbon."
+      );
+
+    }
+
+  }
+);
+
+
+/* =====================================================
+   COPY CAPTION
+
+   HANYA TEXT.
+   TIDAK ADA GAMBAR.
+===================================================== */
+
+copyBtn.addEventListener(
+  "click",
+  async function () {
+
+    const caption =
+      captionBox.value;
+
+
+    /*
+      CARA MODERN
+    */
+
+    try {
+
+      if (
+        navigator.clipboard &&
+        window.isSecureContext
+      ) {
+
+        await navigator.clipboard.writeText(
+          caption
+        );
+
+
+        alert(
+          "Caption berhasil disalin! 📋\n\n" +
+          "Sekarang klik Bagikan Twibbon."
+        );
+
+
+        return;
+
+      }
+
+    } catch (error) {
+
+      console.log(
+        "Clipboard modern gagal:",
+        error
+      );
+
+    }
+
+
+    /*
+      FALLBACK
+    */
+
+    const temp =
+      document.createElement(
+        "textarea"
+      );
+
+
+    temp.value =
+      caption;
+
+
+    temp.style.position =
+      "fixed";
+
+
+    temp.style.left =
+      "-9999px";
+
+
+    document.body.appendChild(
+      temp
+    );
+
+
+    temp.focus();
+
+
+    temp.select();
+
+
+    try {
+
+      document.execCommand(
+        "copy"
+      );
+
+
+      alert(
+        "Caption berhasil disalin! 📋\n\n" +
+        "Sekarang klik Bagikan Twibbon."
+      );
+
+
+    } catch (error) {
+
+
+      alert(
+        "Caption gagal disalin."
+      );
+
+    }
+
+
+    document.body.removeChild(
+      temp
+    );
+
+  }
+);
+
+
+/* =====================================================
+   CANVAS -> FILE
+
+   SENGAJA SYNCHRONOUS.
+
+   Jadi tidak menggunakan canvas.toBlob()
+   sebelum navigator.share().
+===================================================== */
+
+function canvasToFile() {
+
+  const dataURL =
+    canvas.toDataURL(
+      "image/png"
+    );
+
+
+  const parts =
+    dataURL.split(",");
+
+
+  const base64 =
+    parts[1];
+
+
+  const binary =
+    atob(
+      base64
+    );
+
+
+  const bytes =
+    new Uint8Array(
+      binary.length
+    );
+
+
+  for (
+    let i = 0;
+    i < binary.length;
+    i++
+  ) {
+
+    bytes[i] =
+      binary.charCodeAt(i);
+
+  }
+
+
+  return new File(
+    [bytes],
+    buatNamaFile(),
+    {
+      type: "image/png"
+    }
+  );
+
+}
+
+
+/* =====================================================
+   BAGIKAN TWIBBON
+
+   PENTING:
+
+   HANYA FILE GAMBAR.
+
+   Tidak ada:
+   - caption
+   - text
+   - clipboard
+   - WhatsApp URL
+   - auto-copy
+   - toBlob sebelum share
+===================================================== */
+
+shareBtn.addEventListener(
+  "click",
+  async function () {
+
+    /*
+      JANGAN SHARE DUA KALI
+    */
+
+    if (shareSedangAktif) {
+
+      return;
+
+    }
+
+
+    if (!userImg) {
+
+      alert(
+        "Silakan pilih foto terlebih dahulu."
+      );
+
+      return;
+
+    }
+
+
+    let file;
+
+
+    try {
+
+      /*
+        FILE DIBUAT LANGSUNG
+      */
+
+      file =
+        canvasToFile();
+
+
+    } catch (error) {
+
+
+      console.error(
+        "Gagal membuat file:",
+        error
+      );
+
+
+      alert(
+        "Gagal membuat file twibbon."
+      );
+
+
+      return;
+
+    }
+
+
+    /*
+      CEK SHARE FILE
+    */
+
+    if (
+      !navigator.share ||
+      !navigator.canShare ||
+      !navigator.canShare({
+        files: [file]
+      })
+    ) {
+
+      alert(
+        "Browser/perangkat ini belum mendukung Bagikan Twibbon.\n\n" +
+        "Silakan gunakan Download Twibbon."
+      );
+
+
+      return;
+
+    }
+
+
+    /*
+      LOCK INTERNAL.
+      TIDAK ADA TAMPILAN LOADING.
+    */
+
+    shareSedangAktif =
+      true;
+
+
+    try {
+
+      /*
+        PENTING:
+        HANYA 1 FILE GAMBAR.
+      */
+
+      await navigator.share({
+        files: [file]
+      });
+
+
+    } catch (error) {
+
+  console.error(
+    "Share error:",
+    error.name,
+    error.message
+  );
+
+  alert(
+    "SHARE GAGAL\n\n" +
+    "Nama error: " + error.name + "\n\n" +
+    "Pesan: " + error.message
+  );
+
+} finally {
+
+
+      shareSedangAktif =
+        false;
+
+    }
+
+  }
+);
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+resetBtn.addEventListener(
+  "click",
+  function () {
+
+    userImg =
+      null;
+
+
+    fotoInput.value =
+      "";
+
+
+    zoom =
+      1;
+
+
+    zoomRange.value =
+      "1";
+
+
+    offsetX =
+      0;
+
+
+    offsetY =
+      0;
+
+
+    renderCanvas();
+
+  }
+);
+
+
+/* =====================================================
+   START
+===================================================== */
+
+updateCaption();
+
+renderCanvas();
+
+</script>
+
+</body>
+</html>
